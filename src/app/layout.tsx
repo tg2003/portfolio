@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { CursorGlow } from "@/components/CursorGlow";
 
 export const metadata: Metadata = {
   title: "Tharinda Gimhana — Full Stack Developer, Educator & Video Editor",
@@ -49,13 +50,14 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased bg-offwhite text-charcoal">
+      <body className="font-sans antialiased bg-charcoal text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-charcoal focus:text-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-orange-primary focus:text-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
         >
           Skip to main content
         </a>
+        <CursorGlow />
         {children}
       </body>
     </html>

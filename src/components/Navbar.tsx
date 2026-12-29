@@ -2,30 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, Linkedin, Menu, X, Youtube } from "lucide-react";
+import { Github, Linkedin, Mail, Menu, X, Youtube } from "lucide-react";
 import { socialLinks } from "@/data/socialLinks";
-import { projects } from "@/data/projects";
-import { getVideosByCategory } from "@/data/videos";
-
-const cctCount = getVideosByCategory("content-creator-tutor").length;
-const veCount = getVideosByCategory("video-editor").length;
 
 const navItems = [
   { id: "about", label: "About" },
-  { id: "software-developer", label: "Software Developer", count: projects.length },
-  { id: "content-creator-tutor", label: "Content Creator & Tutor", count: cctCount },
-  { id: "video-editor", label: "Video Editor", count: veCount },
+  { id: "software-developer", label: "Software Developer" },
+  { id: "content-creator-tutor", label: "Content Creator & Tutor" },
+  { id: "video-editor", label: "Video Editor" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
 
 const iconMap = {
+  email: Mail,
   github: Github,
   linkedin: Linkedin,
   youtube: Youtube,
-  facebook: Youtube,
-  tiktok: Youtube,
-  email: Youtube,
 };
 
 export function Navbar() {
@@ -74,12 +67,16 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
-          scrolled
-            ? "bg-charcoal/95 backdrop-blur-md border-b border-white/10 text-white"
-            : "bg-transparent border-b border-white/20 text-white"
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 text-white ${
+          scrolled ? "glass-nav" : "glass-nav-hero"
         }`}
       >
+        {/* Subtle glass specular sheen line along top edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+        />
+
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
           <a
             href="#hero"
@@ -99,20 +96,19 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative text-xs font-medium tracking-wide transition-opacity whitespace-nowrap ${
-                    isActive ? "opacity-100" : "opacity-75 hover:opacity-100"
+                  className={`relative text-xs font-medium tracking-wide transition-all whitespace-nowrap ${
+                    isActive
+                      ? "opacity-100 text-white"
+                      : "opacity-75 hover:opacity-100 text-white"
                   }`}
                 >
                   <span>{item.label}</span>
-                  {typeof item.count === "number" && (
-                    <span className="ml-1 font-mono text-[10px] opacity-65">
-                      ({String(item.count).padStart(2, "0")})
-                    </span>
-                  )}
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-bar"
-                      className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-white"
+                      className={`absolute -bottom-1.5 left-0 right-0 h-[2px] ${
+                        scrolled ? "bg-orange-primary" : "bg-white"
+                      }`}
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -121,18 +117,19 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <div className="hidden sm:flex items-center gap-1.5">
               {socialLinks.map((social) => {
                 const Icon = iconMap[social.id];
+                const isEmail = social.id === "email";
                 return (
                   <a
                     key={social.id}
                     href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${social.label} profile`}
-                    className="w-8 h-8 flex items-center justify-center border border-white/25 hover:bg-white hover:text-charcoal transition-colors"
+                    target={isEmail ? undefined : "_blank"}
+                    rel={isEmail ? undefined : "noopener noreferrer"}
+                    aria-label={isEmail ? "Send email" : `${social.label} profile`}
+                    className="w-8 h-8 flex items-center justify-center border border-white/25 bg-white/[0.06] hover:bg-orange-primary hover:border-orange-primary transition-colors"
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
@@ -145,7 +142,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
-              className="xl:hidden w-9 h-9 flex items-center justify-center border border-white/30 hover:bg-white hover:text-charcoal transition-colors cursor-pointer"
+              className="xl:hidden w-9 h-9 flex items-center justify-center border border-white/30 bg-white/[0.08] hover:bg-orange-primary hover:border-orange-primary transition-colors cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -164,7 +161,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-charcoal text-white flex flex-col justify-between p-6 sm:p-10 xl:hidden"
+            className="fixed inset-0 z-50 bg-charcoal/95 backdrop-blur-2xl text-white flex flex-col justify-between p-6 sm:p-10 xl:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
@@ -197,11 +194,6 @@ export function Navbar() {
                   <span className="font-display text-2xl sm:text-3xl font-bold tracking-tight group-hover:text-orange-primary transition-colors">
                     {item.label}
                   </span>
-                  <span className="font-mono text-xs text-muted-grey">
-                    {typeof item.count === "number"
-                      ? `(${String(item.count).padStart(2, "0")})`
-                      : `0${idx + 1}`}
-                  </span>
                 </motion.a>
               ))}
             </nav>
@@ -210,15 +202,16 @@ export function Navbar() {
               <span className="font-mono text-xs uppercase tracking-widest text-muted-grey">
                 University of Ruhuna · B.ICT (Hons.)
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {socialLinks.map((social) => {
                   const Icon = iconMap[social.id];
+                  const isEmail = social.id === "email";
                   return (
                     <a
                       key={social.id}
                       href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={isEmail ? undefined : "_blank"}
+                      rel={isEmail ? undefined : "noopener noreferrer"}
                       aria-label={social.label}
                       className="px-3 py-2 border border-white/20 text-xs font-mono flex items-center gap-1.5 hover:bg-orange-primary hover:border-orange-primary transition-colors"
                     >

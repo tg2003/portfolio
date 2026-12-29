@@ -175,13 +175,66 @@ export function Hero() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex items-end justify-center w-full max-w-[390px] sm:max-w-[500px] lg:max-w-[580px] xl:max-w-[630px]"
         >
-          <img
-            src="/images/tharinda-portrait.png"
-            alt="Tharinda Gimhana — Full Stack Developer, ICT Educator, and Video Editor"
-            className="w-auto max-h-[68svh] sm:max-h-[76svh] lg:max-h-[88svh] object-contain object-bottom drop-shadow-[0_24px_48px_rgba(23,17,15,0.28)] select-none"
-          />
-          {/* Subtle bottom fade into the charcoal seam */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#c93102]/45 via-[#c93102]/15 to-transparent" />
+          <div className="relative flex items-end justify-center">
+            {/* Warm ambient orange bounce glow behind portrait shoulders/head */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-10 bottom-8 top-6 rounded-full opacity-75 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 50% 42%, rgba(255, 166, 102, 0.34) 0%, rgba(240, 68, 11, 0.24) 48%, transparent 74%)",
+              }}
+            />
+
+            <img
+              src="/images/tharinda-portrait.png"
+              alt="Tharinda Gimhana — Full Stack Developer, ICT Educator, and Video Editor"
+              className="relative z-10 w-auto max-h-[68svh] sm:max-h-[76svh] lg:max-h-[88svh] object-contain object-bottom select-none"
+              style={{
+                filter:
+                  "contrast(1.06) saturate(1.06) brightness(0.95) sepia(0.08) drop-shadow(0 0 18px rgba(255, 118, 48, 0.28)) drop-shadow(0 28px 52px rgba(23, 17, 15, 0.42))",
+              }}
+            />
+
+            {/* Warm orange rim/wrap lighting masked precisely to portrait silhouette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20 mix-blend-soft-light opacity-75"
+              style={{
+                WebkitMaskImage: "url(/images/tharinda-portrait.png)",
+                maskImage: "url(/images/tharinda-portrait.png)",
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center bottom",
+                maskPosition: "center bottom",
+                background:
+                  "radial-gradient(ellipse at 12% 38%, rgba(255, 132, 56, 0.85) 0%, transparent 45%), radial-gradient(ellipse at 88% 36%, rgba(255, 118, 42, 0.85) 0%, transparent 45%), linear-gradient(180deg, rgba(255, 160, 100, 0.22) 0%, transparent 35%, rgba(23, 17, 15, 0.35) 100%)",
+              }}
+            />
+
+            {/* Subtle warm edge rim overlay for cohesive fiery stage integration */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20 mix-blend-color opacity-20"
+              style={{
+                WebkitMaskImage: "url(/images/tharinda-portrait.png)",
+                maskImage: "url(/images/tharinda-portrait.png)",
+                WebkitMaskSize: "contain",
+                maskSize: "contain",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskPosition: "center bottom",
+                maskPosition: "center bottom",
+                background:
+                  "linear-gradient(125deg, #f0440b 0%, transparent 38%, transparent 62%, #f0440b 100%)",
+              }}
+            />
+
+            {/* Subtle bottom fade into the charcoal seam */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-24 bg-gradient-to-t from-[#17110f]/55 via-[#c93102]/18 to-transparent" />
+          </div>
         </motion.div>
       </div>
 
@@ -223,11 +276,13 @@ export function Hero() {
                   <Play className="w-3 h-3 fill-current" aria-hidden="true" />
                 </span>
               </div>
-              <div>
-                <p className="font-display font-bold text-white text-lg leading-none tracking-tight">
-                  MotivIT
-                </p>
-                <p className="font-mono text-[10px] text-white/65 mt-1">
+              <div className="my-auto py-2">
+                <img
+                  src="/images/motivit-logo-white.png"
+                  alt="MotivIT logo"
+                  className="w-full h-auto max-h-9 object-contain object-left"
+                />
+                <p className="font-mono text-[10px] text-white/65 mt-1.5">
                   @motivittg
                 </p>
               </div>

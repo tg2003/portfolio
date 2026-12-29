@@ -1,5 +1,5 @@
 export interface SocialLink {
-  id: "github" | "linkedin" | "youtube" | "facebook" | "tiktok" | "email";
+  id: "github" | "linkedin" | "youtube" | "email";
   label: string;
   handle: string;
   url: string;
@@ -7,15 +7,17 @@ export interface SocialLink {
 }
 
 /**
- * Verified profile & social links extracted from links.txt.
- * Note: LinkedIn URL in links.txt lacked the https:// scheme and has been
- * normalized to a valid https:// URL.
- *
- * Add optional profiles (Email, Facebook, TikTok) below once available.
- * Keep individual repository URLs in projects.ts and individual video URLs
- * in videos.ts.
+ * Verified profile & contact links.
+ * Facebook and TikTok have been removed per final requirements.
  */
 export const socialLinks: SocialLink[] = [
+  {
+    id: "email",
+    label: "Email",
+    handle: "tharindagimhana8@gmail.com",
+    url: "mailto:tharindagimhana8@gmail.com",
+    description: "Direct email inquiry",
+  },
   {
     id: "github",
     label: "GitHub",
@@ -37,28 +39,6 @@ export const socialLinks: SocialLink[] = [
     url: "https://www.youtube.com/@motivittg",
     description: "MotivIT educational channel & creative edits",
   },
-  // Optional profiles — uncomment and fill in when ready:
-  // {
-  //   id: "email",
-  //   label: "Email",
-  //   handle: "you@example.com",
-  //   url: "mailto:you@example.com",
-  //   description: "Direct email inquiry",
-  // },
-  // {
-  //   id: "facebook",
-  //   label: "Facebook",
-  //   handle: "Your Page",
-  //   url: "https://facebook.com/your-page",
-  //   description: "Community updates and seminars",
-  // },
-  // {
-  //   id: "tiktok",
-  //   label: "TikTok",
-  //   handle: "@yourhandle",
-  //   url: "https://www.tiktok.com/@yourhandle",
-  //   description: "Short-form ICT & creative content",
-  // },
 ];
 
 export const getSocialLink = (id: SocialLink["id"]): SocialLink | undefined =>

@@ -11,11 +11,11 @@ export function SoftwareDeveloperSection() {
   return (
     <section
       id="software-developer"
-      className="relative bg-offwhite text-charcoal border-b border-[#ddd4c9]"
+      className="relative bg-charcoal-deep text-white border-b border-charcoal-border"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[#d6ccc0]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-charcoal-border">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -23,14 +23,14 @@ export function SoftwareDeveloperSection() {
             transition={{ duration: 0.5 }}
             className="space-y-4 max-w-2xl"
           >
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary">
+            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-grey">
               <span className="w-6 h-px bg-orange-primary" />
-              <span>02 / Primary Focus</span>
+              <span>Primary Focus</span>
             </div>
             <h2 className="font-display font-black uppercase tracking-[-0.035em] leading-[0.92] text-[clamp(2.4rem,5vw,4.2rem)]">
               Software Developer
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-ink-secondary max-w-[58ch]">
+            <p className="text-sm sm:text-base leading-relaxed text-white/75 max-w-[58ch]">
               Focused on full stack web development, maintainable frontend
               architecture, and purposeful digital tools built as a B.ICT
               (Hons.) undergraduate at the University of Ruhuna.
@@ -46,7 +46,7 @@ export function SoftwareDeveloperSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="self-start lg:self-end inline-flex items-center gap-2.5 bg-charcoal text-white px-5 py-3 text-xs font-mono uppercase tracking-wider hover:bg-orange-primary transition-colors group"
+              className="self-start lg:self-end inline-flex items-center gap-2.5 bg-orange-primary text-white px-5 py-3 text-xs font-mono uppercase tracking-wider hover:bg-white hover:text-charcoal transition-colors group"
             >
               <Github className="w-4 h-4" aria-hidden="true" />
               <span>View GitHub Profile ({githubProfile.handle})</span>
@@ -67,10 +67,10 @@ export function SoftwareDeveloperSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="group flex flex-col bg-white border border-[#d6ccc0] hover:border-orange-primary hover:-translate-y-1 transition-all duration-300"
+              className="group flex flex-col bg-charcoal-soft border border-charcoal-border hover:border-orange-primary hover:-translate-y-1 transition-all duration-300"
             >
-              {/* Thumbnail or clean architectural placeholder frame */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#e4dbd0] bg-charcoal">
+              {/* Thumbnail or dark architectural placeholder frame */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-charcoal-border bg-black/40">
                 {project.imageSrc ? (
                   <img
                     src={project.imageSrc}
@@ -78,12 +78,12 @@ export function SoftwareDeveloperSection() {
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full p-5 flex flex-col justify-between bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:28px_28px]">
+                  <div className="w-full h-full p-5 flex flex-col justify-between bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px]">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-grey">
                         {project.slotLabel}
                       </span>
-                      <span className="w-7 h-7 border border-white/20 flex items-center justify-center text-orange-primary group-hover:bg-orange-primary group-hover:text-white group-hover:border-orange-primary transition-colors">
+                      <span className="w-7 h-7 border border-white/15 flex items-center justify-center text-orange-primary group-hover:bg-orange-primary group-hover:text-white group-hover:border-orange-primary transition-colors">
                         <Code2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
@@ -111,10 +111,10 @@ export function SoftwareDeveloperSection() {
               {/* Card Body */}
               <div className="p-6 flex flex-col flex-1 justify-between gap-6">
                 <div className="space-y-3">
-                  <h3 className="font-display font-bold text-xl tracking-tight text-charcoal group-hover:text-orange-primary transition-colors">
+                  <h3 className="font-display font-bold text-xl tracking-tight text-white group-hover:text-orange-primary transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-ink-secondary">
+                  <p className="text-sm leading-relaxed text-white/70">
                     {project.description}
                   </p>
                 </div>
@@ -125,7 +125,7 @@ export function SoftwareDeveloperSection() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[#d6ccc0] bg-offwhite text-ink-secondary"
+                        className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-charcoal-border bg-charcoal text-white/80"
                       >
                         {tag}
                       </span>
@@ -133,13 +133,13 @@ export function SoftwareDeveloperSection() {
                   </div>
 
                   {/* Links */}
-                  <div className="pt-4 border-t border-[#ece4da] flex items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-charcoal-border flex items-center justify-between gap-3">
                     {project.githubUrl ? (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-charcoal hover:text-orange-primary transition-colors"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white hover:text-orange-primary transition-colors"
                       >
                         <Github className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Repository</span>
@@ -155,7 +155,7 @@ export function SoftwareDeveloperSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-orange-primary hover:text-charcoal transition-colors"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-orange-primary hover:text-white transition-colors"
                       >
                         <span>Live Demo</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -173,10 +173,10 @@ export function SoftwareDeveloperSection() {
         </div>
 
         {/* Editable note */}
-        <p className="mt-8 font-mono text-xs text-ink-secondary">
+        <p className="mt-8 font-mono text-xs text-muted-grey">
           Tip: Add real project titles, tech stacks, screenshots, and GitHub
           repository links in{" "}
-          <code className="bg-white border border-[#d6ccc0] px-1.5 py-0.5 text-charcoal">
+          <code className="bg-charcoal-soft border border-charcoal-border px-1.5 py-0.5 text-white/90">
             src/data/projects.ts
           </code>
           .

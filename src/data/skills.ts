@@ -3,58 +3,48 @@ export interface SkillCategory {
   name: string;
   note?: string;
   items: string[];
-  /** True when specific tools/languages are awaiting confirmation in this file. */
-  hasEditablePlaceholder?: boolean;
 }
 
 /**
- * Organized skills data — strictly reflecting areas stated in requirements.
- * No skill levels, proficiency percentages, or unverified tools are included.
- * Edit items directly in this file to list specific languages, frameworks,
- * databases, or software you use.
+ * Organized skills data — reflecting confirmed technologies and disciplines.
  */
 export const skillCategories: SkillCategory[] = [
   {
     id: "programming",
     name: "Programming",
-    items: [],
-    note: "Add languages you actively code in (via src/data/skills.ts).",
-    hasEditablePlaceholder: true,
+    items: ["Java", "Python", "C", "JavaScript", "PHP"],
   },
   {
     id: "frontend",
     name: "Frontend Development",
-    items: ["Responsive Web Interfaces", "UI Implementation"],
-    note: "Add specific frontend frameworks & libraries here.",
-    hasEditablePlaceholder: true,
+    items: ["HTML", "CSS", "JavaScript", "Responsive Web Interfaces", "UI Implementation"],
   },
   {
     id: "backend",
     name: "Backend Development",
-    items: ["Full Stack Application Architecture"],
-    note: "Add specific backend runtimes & frameworks here.",
-    hasEditablePlaceholder: true,
+    items: ["Node.js", "Express.js", "PHP", "Full Stack Application Architecture"],
   },
   {
     id: "databases",
     name: "Databases",
-    items: [],
-    note: "Add databases you work with (via src/data/skills.ts).",
-    hasEditablePlaceholder: true,
+    items: ["MongoDB", "MySQL"],
   },
   {
     id: "dev-tools",
     name: "Development Tools",
     items: ["Git & GitHub", "Vercel Deployment"],
-    note: "Add IDEs, design tools, or workflow utilities here.",
-    hasEditablePlaceholder: true,
   },
   {
-    id: "video-editing",
-    name: "Video Editing",
-    items: ["Video Editing", "Color Grading"],
-    note: "Add editing software you use (e.g., Premiere Pro, DaVinci, CapCut).",
-    hasEditablePlaceholder: true,
+    id: "video-photo-editing",
+    name: "Video & Photo Editing",
+    items: [
+      "Premiere Pro",
+      "Filmora",
+      "CapCut",
+      "Photoshop",
+      "Lightroom",
+      "Color Grading",
+    ],
   },
   {
     id: "content-creation",
@@ -65,12 +55,6 @@ export const skillCategories: SkillCategory[] = [
       "Online Seminars",
       "Advanced Level ICT Teaching",
     ],
-  },
-  {
-    id: "photo-editing",
-    name: "Photo Editing",
-    items: ["Lightroom Photo Editing", "Color Grading"],
-    note: "Supporting editing skill (not offered as a photography service).",
   },
   {
     id: "social-media-marketing",

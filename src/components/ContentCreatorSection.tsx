@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Youtube } from "lucide-react";
+import { ArrowUpRight, Youtube } from "lucide-react";
 import { getVideosByCategory } from "@/data/videos";
 import { getSocialLink } from "@/data/socialLinks";
-import { VideoEmbedCard } from "@/components/VideoEmbedCard";
+import { VideoCarouselRow } from "@/components/VideoCarouselRow";
 
 type FilterTab = "all" | "standard" | "short";
 
@@ -15,7 +15,7 @@ const shortVideos = cctVideos.filter((v) => v.format === "short");
 
 const tabs: { id: FilterTab; label: string; count: number }[] = [
   { id: "all", label: "All", count: cctVideos.length },
-  { id: "standard", label: "Standard Videos", count: standardVideos.length },
+  { id: "standard", label: "Videos", count: standardVideos.length },
   { id: "short", label: "Shorts", count: shortVideos.length },
 ];
 
@@ -37,11 +37,11 @@ export function ContentCreatorSection() {
   return (
     <section
       id="content-creator-tutor"
-      className="relative bg-white text-charcoal border-b border-[#ddd4c9]"
+      className="relative bg-charcoal text-white border-b border-charcoal-border overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#e2d9cf]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-charcoal-border">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -49,17 +49,17 @@ export function ContentCreatorSection() {
             transition={{ duration: 0.5 }}
             className="space-y-4 max-w-2xl"
           >
-            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary">
+            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] text-muted-grey">
               <span className="w-6 h-px bg-orange-primary" />
-              <span>03 / MotivIT & Teaching</span>
+              <span>MotivIT & Teaching</span>
             </div>
             <h2 className="font-display font-black uppercase tracking-[-0.035em] leading-[0.92] text-[clamp(2.3rem,5vw,4.1rem)]">
               Content Creator & Tutor
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-ink-secondary max-w-[60ch]">
+            <p className="text-sm sm:text-base leading-relaxed text-white/75 max-w-[60ch]">
               Sharing Advanced Level ICT lessons, online seminars, and digital
               learning content through{" "}
-              <strong className="text-charcoal font-semibold">MotivIT</strong>—
+              <strong className="text-white font-semibold">MotivIT</strong>—
               supported by social media content planning, management, and
               digital marketing.
             </p>
@@ -74,7 +74,7 @@ export function ContentCreatorSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="self-start lg:self-end inline-flex items-center gap-2.5 bg-orange-primary text-white px-5 py-3 text-xs font-mono uppercase tracking-wider hover:bg-charcoal transition-colors group"
+              className="self-start lg:self-end inline-flex items-center gap-2.5 bg-orange-primary text-white px-5 py-3 text-xs font-mono uppercase tracking-wider hover:bg-white hover:text-charcoal transition-colors group"
             >
               <Youtube className="w-4 h-4" aria-hidden="true" />
               <span>Visit MotivIT ({youtubeChannel.handle})</span>
@@ -92,7 +92,7 @@ export function ContentCreatorSection() {
             {pillars.map((pillar) => (
               <span
                 key={pillar}
-                className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-[#e0d6cb] bg-offwhite text-charcoal"
+                className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-charcoal-border bg-charcoal-soft text-white/85"
               >
                 {pillar}
               </span>
@@ -102,7 +102,7 @@ export function ContentCreatorSection() {
           <div
             role="tablist"
             aria-label="Filter educational videos"
-            className="flex items-center gap-1 border border-[#d6ccc0] bg-offwhite p-1 self-start md:self-auto"
+            className="flex items-center gap-1 border border-charcoal-border bg-charcoal-soft p-1 self-start md:self-auto"
           >
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -116,13 +116,13 @@ export function ContentCreatorSection() {
                   className={`relative px-3.5 py-2 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
                       ? "text-white"
-                      : "text-ink-secondary hover:text-charcoal"
+                      : "text-muted-grey hover:text-white"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="cct-filter-bg"
-                      className="absolute inset-0 bg-charcoal"
+                      className="absolute inset-0 bg-orange-primary"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -135,73 +135,23 @@ export function ContentCreatorSection() {
           </div>
         </div>
 
-        {/* Cross-category transparency note */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-l-2 border-orange-primary bg-offwhite px-4 py-3 text-xs sm:text-sm text-ink-secondary">
-          <span>
-            Note: 2 videos listed under both headings in{" "}
-            <code className="font-mono text-xs text-charcoal">links.txt</code>{" "}
-            are highlighted in the{" "}
-            <strong className="text-charcoal font-medium">Video Editor</strong>{" "}
-            section below to avoid duplicate embeds.
-          </span>
-          <a
-            href="#video-editor"
-            className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-orange-primary hover:text-charcoal transition-colors whitespace-nowrap"
-          >
-            <span>Jump to Video Editor</span>
-            <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+        {/* Unified compact horizontal rows (4-across 16:9, 5-across Shorts) */}
+        <div className="space-y-8 mt-2">
+          {showStandard && (
+            <VideoCarouselRow
+              videos={standardVideos}
+              variant="standard"
+              ariaLabel="MotivIT educational videos"
+            />
+          )}
+          {showShorts && (
+            <VideoCarouselRow
+              videos={shortVideos}
+              variant="short"
+              ariaLabel="MotivIT educational shorts"
+            />
+          )}
         </div>
-
-        {/* Standard 16:9 Videos */}
-        {showStandard && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-charcoal flex items-center gap-2">
-                <span className="w-2 h-2 bg-orange-primary" />
-                Standard Videos — 16:9 ({standardVideos.length})
-              </h3>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-grey hidden sm:inline">
-                Neutral labels until titles are added in videos.ts
-              </span>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {standardVideos.map((video, idx) => (
-                <VideoEmbedCard
-                  key={video.id}
-                  video={video}
-                  theme="light"
-                  index={idx}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Vertical 9:16 Shorts */}
-        {showShorts && (
-          <div className={showStandard ? "mt-16 space-y-6" : "space-y-6"}>
-            <div className="flex items-center justify-between">
-              <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-charcoal flex items-center gap-2">
-                <span className="w-2 h-2 bg-charcoal" />
-                YouTube Shorts — 9:16 ({shortVideos.length})
-              </h3>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-grey hidden sm:inline">
-                Vertical responsive framing
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {shortVideos.map((video, idx) => (
-                <VideoEmbedCard
-                  key={video.id}
-                  video={video}
-                  theme="light"
-                  index={idx}
-                />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
