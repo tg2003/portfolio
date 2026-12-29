@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-orange-primary: #f0440b;
+  --color-orange-deep: #d93805;
+  --color-charcoal: #17110f;
+  --color-charcoal-soft: #221916;
+  --color-charcoal-border: #322622;
+  --color-offwhite: #f7f3ee;
+  --color-offwhite-deep: #ede7df;
+  --color-muted-grey: #a9a09a;
+  --color-ink-secondary: #584e48;
+
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #17110f;
+}
+
+body {
+  background-color: #f7f3ee;
+  color: #17110f;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #f0440b;
+  color: #ffffff;
+}
+
+/* Subtle editorial crosshair tick echoing architectural layout grids */
+.grid-cross {
+  position: relative;
+}
+
+.grid-cross::before,
+.grid-cross::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-color: currentColor;
+  opacity: 0.45;
+}
+
+.grid-cross::before {
+  width: 9px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.grid-cross::after {
+  width: 1px;
+  height: 9px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Custom keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid #f0440b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
