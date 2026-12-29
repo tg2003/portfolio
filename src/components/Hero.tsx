@@ -232,14 +232,19 @@ export function Hero() {
               }}
             />
 
-            {/* Subtle bottom fade into the charcoal seam */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-24 bg-gradient-to-t from-[#17110f]/55 via-[#c93102]/18 to-transparent" />
+            {/* Portrait wrapper ends cleanly without partial bottom gradient */}
           </div>
         </motion.div>
       </div>
 
+      {/* Full-width bottom gradient fading the hero stage seamlessly into #17110f */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 sm:h-32 bg-gradient-to-t from-[#17110f] via-[#17110f]/40 to-transparent"
+      />
+
       {/* Layer 3: Editorial Content Overlay */}
-      <div className="relative z-20 mx-auto max-w-[1440px] w-full flex-1 flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-8 sm:py-10 lg:py-12">
+      <div className="relative z-30 mx-auto max-w-[1440px] w-full flex-1 flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-8 sm:py-10 lg:py-12">
         {/* Top Row: Intro Statement + Right Editorial Card */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mt-4 lg:mt-16">
           <motion.div

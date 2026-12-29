@@ -10,51 +10,50 @@ export interface ProjectItem {
   liveUrl: string | null;
   /** Optional path under /public/images/ once screenshots are provided. */
   imageSrc: string | null;
+  /** Optional footer caption shown when no external links are attached. */
+  metaNote?: string;
   /** Marks clearly labelled placeholder slots awaiting real project data. */
   isPlaceholder: boolean;
 }
 
 /**
  * Software projects data — edit this file to showcase real projects.
- * No project details, repositories, or live demos have been fabricated.
- * Replace each placeholder entry with your real project title, summary,
- * tech stack, screenshot path, GitHub repository URL, and optional live URL.
  */
 export const projects: ProjectItem[] = [
   {
-    id: "project-slot-01",
-    slotLabel: "SLOT 01",
-    title: "Featured Project Placeholder",
+    id: "interlink",
+    slotLabel: "FULL STACK PLATFORM",
+    title: "Interlink — Internship Coordination Portal",
     description:
-      "Replace this placeholder in src/data/projects.ts with your project overview, problem solved, and key implementation highlights.",
-    tags: ["Full Stack", "Add Stack Tags"],
-    githubUrl: null,
-    liveUrl: null,
-    imageSrc: null,
-    isPlaceholder: true,
+      "Full-stack internship coordination platform uniting institutions, supervisors, students, and employers in one centralized system. Features verification and approval workflows, five role-based JWT dashboards, CV uploads, daily progress logbooks, vacancy matching, and an admin audit trail—engineered across 6 Agile Scrum sprints.",
+    tags: ["MongoDB", "Express.js", "React", "Node.js", "JWT", "Vercel", "Suga Cloud"],
+    githubUrl: "https://github.com/tg2003/InterLink-",
+    liveUrl: "https://inter-link-xi.vercel.app/",
+    imageSrc: "/images/projects/interlink.jpg",
+    isPlaceholder: false,
   },
   {
-    id: "project-slot-02",
-    slotLabel: "SLOT 02",
-    title: "Featured Project Placeholder",
+    id: "viskam-flora",
+    slotLabel: "E-COMMERCE WEB APP",
+    title: "Viskam Flora",
     description:
-      "Add a second software development project here along with its repository URL, live deployment link, and thumbnail screenshot.",
-    tags: ["Web Application", "Add Stack Tags"],
-    githubUrl: null,
+      "Responsive, framework-free e-commerce web application built and deployed live through AI-assisted engineering workflows—pairing Gemini for frontend UI/UX with Claude for backend logic and MySQL database architecture.",
+    tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "AI-Assisted"],
+    githubUrl: "https://github.com/tg2003/ViskamFlora",
     liveUrl: null,
-    imageSrc: null,
-    isPlaceholder: true,
+    imageSrc: "/images/projects/viskam-flora.jpg",
+    isPlaceholder: false,
   },
   {
-    id: "project-slot-03",
-    slotLabel: "SLOT 03",
-    title: "Featured Project Placeholder",
+    id: "flappy-bird-java",
+    slotLabel: "GAME DEVELOPMENT",
+    title: "Flappy Bird (Java)",
     description:
-      "Add a third featured build—such as a university project, tool, or educational platform—by editing src/data/projects.ts.",
-    tags: ["Software Engineering", "Add Stack Tags"],
-    githubUrl: null,
+      "Classic arcade game recreation engineered in Java to master real-time game loop mechanics, object-oriented architecture, collision detection, and responsive event handling.",
+    tags: ["Java", "OOP", "Event Handling", "Game Logic"],
+    githubUrl: "https://github.com/tg2003/FlappyBird",
     liveUrl: null,
-    imageSrc: null,
-    isPlaceholder: true,
+    imageSrc: "/images/projects/flappy-bird-java.jpg",
+    isPlaceholder: false,
   },
 ];

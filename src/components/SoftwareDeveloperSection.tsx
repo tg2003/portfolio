@@ -132,37 +132,41 @@ export function SoftwareDeveloperSection() {
                     ))}
                   </div>
 
-                  {/* Links */}
+                  {/* Links or clean project type footer */}
                   <div className="pt-4 border-t border-charcoal-border flex items-center justify-between gap-3">
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white hover:text-orange-primary transition-colors"
-                      >
-                        <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Repository</span>
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-grey">
-                        Repo link pending
-                      </span>
-                    )}
+                    {project.githubUrl || project.liveUrl ? (
+                      <>
+                        {project.githubUrl ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-white hover:text-orange-primary transition-colors"
+                          >
+                            <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Repository</span>
+                          </a>
+                        ) : (
+                          <span />
+                        )}
 
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-orange-primary hover:text-white transition-colors"
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-orange-primary hover:text-white transition-colors"
+                          >
+                            <span>Live Demo</span>
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span />
+                        )}
+                      </>
                     ) : (
                       <span className="font-mono text-[10px] uppercase tracking-wider text-muted-grey">
-                        Live URL pending
+                        {project.metaNote ?? (project.isPlaceholder ? "Links pending" : project.slotLabel)}
                       </span>
                     )}
                   </div>
@@ -172,15 +176,17 @@ export function SoftwareDeveloperSection() {
           ))}
         </div>
 
-        {/* Editable note */}
-        <p className="mt-8 font-mono text-xs text-muted-grey">
-          Tip: Add real project titles, tech stacks, screenshots, and GitHub
-          repository links in{" "}
-          <code className="bg-charcoal-soft border border-charcoal-border px-1.5 py-0.5 text-white/90">
-            src/data/projects.ts
-          </code>
-          .
-        </p>
+        {/* Editable note shown only when placeholder slots exist */}
+        {projects.some((p) => p.isPlaceholder) && (
+          <p className="mt-8 font-mono text-xs text-muted-grey">
+            Tip: Add real project titles, tech stacks, screenshots, and GitHub
+            repository links in{" "}
+            <code className="bg-charcoal-soft border border-charcoal-border px-1.5 py-0.5 text-white/90">
+              src/data/projects.ts
+            </code>
+            .
+          </p>
+        )}
       </div>
     </section>
   );
