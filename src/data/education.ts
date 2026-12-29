@@ -29,6 +29,6 @@ export const educationTimeline: EducationEntry[] = [
     period: null,
     type: "Experience",
     summary:
-      "Creating Advanced Level ICT educational content, online seminars, and YouTube learning resources to support students through the MotivIT initiative.",
+      "Web Development, Software Development, Creating ICT and related educational content, and YouTube learning resources to support students through the MotivIT initiative.",
   },
 ];

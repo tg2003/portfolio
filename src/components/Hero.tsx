@@ -163,11 +163,11 @@ export function Hero() {
           style={
             enableParallax
               ? {
-                  x: portraitX,
-                  y: portraitY,
-                  rotateY: portraitRotateY,
-                  transformStyle: "preserve-3d",
-                }
+                x: portraitX,
+                y: portraitY,
+                rotateY: portraitRotateY,
+                transformStyle: "preserve-3d",
+              }
               : undefined
           }
           initial={prefersReduced ? false : { opacity: 0, y: 26 }}
