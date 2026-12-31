@@ -67,9 +67,8 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 text-white ${
-          scrolled ? "glass-nav" : "glass-nav-hero"
-        }`}
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 text-white ${scrolled ? "glass-nav" : "glass-nav-hero"
+          }`}
       >
         {/* Subtle glass specular sheen line along top edge */}
         <div
@@ -82,7 +81,7 @@ export function Navbar() {
             href="#hero"
             className="font-display font-bold tracking-tight text-base sm:text-lg whitespace-nowrap flex items-baseline gap-0.5 hover:opacity-85 transition-opacity"
           >
-            <span>THARINDA</span>
+            <span>GIMHANA</span>
             <span className="text-[10px] font-mono font-normal opacity-80">®</span>
           </a>
 
@@ -96,19 +95,17 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative text-xs font-medium tracking-wide transition-all whitespace-nowrap ${
-                    isActive
+                  className={`relative text-xs font-medium tracking-wide transition-all whitespace-nowrap ${isActive
                       ? "opacity-100 text-white"
                       : "opacity-75 hover:opacity-100 text-white"
-                  }`}
+                    }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-bar"
-                      className={`absolute -bottom-1.5 left-0 right-0 h-[2px] ${
-                        scrolled ? "bg-orange-primary" : "bg-white"
-                      }`}
+                      className={`absolute -bottom-1.5 left-0 right-0 h-[2px] ${scrolled ? "bg-orange-primary" : "bg-white"
+                        }`}
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
